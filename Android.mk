@@ -16,6 +16,8 @@
 #
 
 ifeq ($(TARGET_BOARD_PLATFORM),exynos5)
+# Only for the 5250 it was written for; 5420 uses exynos5420/ + exynos5-insignal/
+ifeq ($(TARGET_SOC),exynos5250)
 
 exynos5_dirs := \
 	libion_exynos \
@@ -60,4 +62,5 @@ USE_HWC_CSC_THREAD := true
 
 include $(call all-named-subdir-makefiles,$(exynos5_dirs))
 
+endif
 endif
